@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Solver | BFS vs DFS Visualizer</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <h1>MAZE SOLVER</h1>
+        <p style="color: var(--text-dim); margin-top: 0.5rem;">Visualize BFS and DFS pathfinding in real-time</p>
+    </header>
+
+    <main class="container">
+        <div class="maze-area">
+            <div id="grid" class="glass-card"></div>
+            
+            <div class="glass-card legend">
+                <div class="legend-item"><div class="box" style="background: var(--start-color)"></div> Start</div>
+                <div class="legend-item"><div class="box" style="background: var(--end-color)"></div> Goal</div>
+                <div class="legend-item"><div class="box" style="background: var(--wall-color)"></div> Wall</div>
+                <div class="legend-item"><div class="box" style="background: var(--path-color)"></div> Path</div>
+                <div class="legend-item"><div class="box" style="background: var(--visited-bfs)"></div> BFS Visited</div>
+                <div class="legend-item"><div class="box" style="background: var(--visited-dfs)"></div> DFS Visited</div>
+            </div>
+        </div>
+
+        <aside class="controls">
+            <div class="glass-card control-group">
+                <label>Configuration</label>
+                <select id="algorithm">
+                    <option value="bfs">Breadth First Search (BFS)</option>
+                    <option value="dfs">Depth First Search (DFS)</option>
+                </select>
+                <button id="start-btn">Visualize Path</button>
+                <button id="reset-btn" class="secondary">Clear Grid</button>
+                <button id="random-maze" class="secondary">Generate Maze</button>
+            </div>
+
+            <div class="glass-card stats">
+                <label>Statistics</label>
+                <div class="stat-item">
+                    <span class="stat-label">Nodes Visited</span>
+                    <span id="nodes-visited" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Path Length</span>
+                    <span id="path-length" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Execution Time</span>
+                    <span id="exec-time" class="stat-value">0ms</span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <label>Instructions</label>
+                <p style="font-size: 0.875rem; color: var(--text-dim); line-height: 1.6;">
+                    • Click and drag to create <b>Walls</b><br>
+                    • Drag <b>Green (S)</b> and <b>Red (G)</b> to move points<br>
+                    • Select algorithm and click <b>Visualize</b>
+                </p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
